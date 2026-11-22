@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ellie's AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:#101827;color:white;padding:22px;
+}
+header{text-align:center;padding:25px 5px}
+h1{color:#8de5d0;font-size:29px}
+header p{color:#bdc9d8}
+.panel{
+  max-width:650px;margin:20px auto;
+  background:#1d2a3d;padding:22px;
+  border-radius:18px;
+}
+label{display:block;margin:17px 0 8px;font-weight:bold}
+textarea,select{
+  width:100%;padding:14px;border-radius:10px;
+  border:1px solid #52647c;background:#111c2c;
+  color:white;font-size:16px;
+}
+textarea{height:120px;resize:vertical}
+button{
+  width:100%;padding:16px;margin-top:22px;
+  border:0;border-radius:12px;background:#68d8bd;
+  color:#10251f;font-size:17px;font-weight:bold;
+}
+#message{color:#a9e8d8;line-height:1.6}
+footer{text-align:center;color:#8e9bad;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Ellie's AI Video Studio</h1>
+  <p>Imagine it. Describe it. Create it.</p>
+</header>
+
+<div class="panel">
+  <h2>Create your video</h2>
+
+  <label for="prompt">Describe your video</label>
+  <textarea id="prompt" placeholder="Example: A cute baby elephant exploring a magical forest..."></textarea>
+
+  <label for="style">Video style</label>
+  <select id="style">
+    <option>3D Cartoon Movie</option>
+    <option>Realistic</option>
+    <option>Anime</option>
+  </select>
+
+  <label for="ratio">Video format</label>
+  <select id="ratio">
+    <option>16:9 YouTube</option>
+    <option>9:16 YouTube Shorts</option>
+    <option>1:1 Square</option>
+  </select>
+
+  <label for="duration">Clip duration</label>
+  <select id="duration">
+    <option>5 seconds</option>
+    <option>10 seconds</option>
+    <option>15 seconds</option>
+  </select>
+
+  <button onclick="generate()">Generate video</button>
+  <p id="message">Your video workspace is ready.</p>
+</div>
+
+<footer>Ellie's AI Video Studio · Free project</footer>
+
+<script>
+function generate(){
+  const prompt=document.getElementById("prompt").value.trim();
+  const style=document.getElementById("style").value;
+  const ratio=document.getElementById("ratio").value;
+  const duration=document.getElementById("duration").value;
+  const message=document.getElementById("message");
+
+  if(!prompt){
+    message.textContent="Please describe your video first.";
+    return;
+  }
+
+  message.textContent=
+    "Your video request is ready! Style: "+style+
+    ". Format: "+ratio+". Duration: "+duration+
+    ". An AI video-generation service still needs to be connected.";
+}
+</script>
+</body>
+</html>
