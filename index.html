@@ -1,97 +1,27 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ellie's AI Video Studio</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ellie's AI Video Studio</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:Arial,sans-serif;
-  background:#101827;color:white;padding:22px;
-}
-header{text-align:center;padding:25px 5px}
-h1{color:#8de5d0;font-size:29px}
-header p{color:#bdc9d8}
-.panel{
-  max-width:650px;margin:20px auto;
-  background:#1d2a3d;padding:22px;
-  border-radius:18px;
-}
-label{display:block;margin:17px 0 8px;font-weight:bold}
-textarea,select{
-  width:100%;padding:14px;border-radius:10px;
-  border:1px solid #52647c;background:#111c2c;
-  color:white;font-size:16px;
-}
-textarea{height:120px;resize:vertical}
-button{
-  width:100%;padding:16px;margin-top:22px;
-  border:0;border-radius:12px;background:#68d8bd;
-  color:#10251f;font-size:17px;font-weight:bold;
-}
-#message{color:#a9e8d8;line-height:1.6}
-footer{text-align:center;color:#8e9bad;font-size:13px;padding:20px}
-</style>
-</head>
-<body>
-<header>
-  <h1>🎬 Ellie's AI Video Studio</h1>
-  <p>Imagine it. Describe it. Create it.</p>
-</header>
-
-<div class="panel">
-  <h2>Create your video</h2>
-
-  <label for="prompt">Describe your video</label>
-  <textarea id="prompt" placeholder="Example: A cute baby elephant exploring a magical forest..."></textarea>
-
-  <label for="style">Video style</label>
-  <select id="style">
-    <option>3D Cartoon Movie</option>
-    <option>Realistic</option>
-    <option>Anime</option>
-  </select>
-
-  <label for="ratio">Video format</label>
-  <select id="ratio">
-    <option>16:9 YouTube</option>
-    <option>9:16 YouTube Shorts</option>
-    <option>1:1 Square</option>
-  </select>
-
-  <label for="duration">Clip duration</label>
-  <select id="duration">
-    <option>5 seconds</option>
-    <option>10 seconds</option>
-    <option>15 seconds</option>
-  </select>
-
-  <button onclick="generate()">Generate video</button>
-  <p id="message">Your video workspace is ready.</p>
-</div>
-
-<footer>Ellie's AI Video Studio · Free project</footer>
-
+*{box-sizing:border-box}body{margin:0;background:#f3f7f2;color:#193127;font:16px/1.5 system-ui,sans-serif}header{background:linear-gradient(130deg,#123b32,#327653);color:white;padding:30px 18px}main{max-width:850px;margin:20px auto;padding:0 14px}.wrap{max-width:820px;margin:auto}h1{font-size:clamp(30px,6vw,46px);margin:8px 0}h2{font-size:20px;margin-top:0}.muted{color:#607369}.card{background:white;border:1px solid #dce7dc;border-radius:16px;padding:18px;margin:16px 0}label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd9ce;border-radius:10px;font:inherit}textarea{min-height:100px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{background:#edf5ef;border-radius:20px;padding:6px 10px;font-size:13px}button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;margin:12px 8px 0 0;background:#1d5b45;color:white}.alt{background:#edf4ef;color:#214b38;border:1px solid #dce7dc}.scene{border:1px solid #dce7dc;border-radius:12px;padding:12px;margin:10px 0;background:#fcfefb}.notice{background:#fff8e8;border:1px solid #f0dfb8;border-radius:12px;padding:12px;font-size:13px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><div style="color:#cce6d5;font-size:13px;letter-spacing:2px">ELLIE'S MAGICAL FOREST · CREATOR STUDIO</div><h1>Ellie's AI Video Studio</h1><p>Plan connected, magical baby-animal story episodes and prepare prompts for each scene.</p></div></header>
+<main><section class="card"><h2>1. Create your episode plan</h2>
+<label for="title">Episode title</label><input id="title" value="Ellie and the Lost Baby Fox">
+<label for="idea">Story idea</label><textarea id="idea">Ellie discovers a frightened baby fox near a sparkling stream. She helps him find his family, meeting friendly forest animals along the way.</textarea>
+<div class="grid"><div><label for="duration">Episode duration</label><select id="duration"><option>1</option><option>3</option><option>5</option><option>10</option><option selected>15</option><option>20</option></select></div>
+<div><label for="count">Number of scenes</label><select id="count"><option>6</option><option>8</option><option selected>12</option><option>15</option><option>20</option></select></div>
+<div><label for="animal">Main baby animal</label><select id="animal"><option>Baby fox</option><option>Baby rabbit</option><option>Baby deer</option><option>Baby bear</option><option>Baby panda</option><option>Baby hedgehog</option></select></div>
+<div><label for="mood">Story mood</label><select id="mood"><option>Warm, magical and gentle</option><option>Funny and playful</option><option>Adventure and discovery</option><option>Heartwarming and emotional</option></select></div></div>
+<label>Permanent production settings</label><div class="tags"><span class="tag">High-quality 3D cartoon movie</span><span class="tag">American English male narrator</span><span class="tag">16:9 YouTube video</span><span class="tag">Connected episodes</span></div>
+<button id="make">Create episode plan</button><button class="alt" id="reset">Reset example</button></section>
+<section class="card" id="result" hidden><h2>2. Scene-by-scene production plan</h2><p class="muted" id="summary"></p><div id="scenes"></div><button id="download">Download plan (.txt)</button><button class="alt" id="copy">Copy all prompts</button></section>
+<section class="card"><h2>3. Turn the plan into a video</h2><p>Create short clips from the scene prompts, then combine them in a video editor. Reuse the same character descriptions in every scene to keep characters consistent.</p><div class="notice"><b>Important:</b> This website creates story plans and video prompts. It does not generate video by itself. Actual AI video generation needs a separate service, and free services may have limits, queues or watermarks.</div></section></main>
 <script>
-function generate(){
-  const prompt=document.getElementById("prompt").value.trim();
-  const style=document.getElementById("style").value;
-  const ratio=document.getElementById("ratio").value;
-  const duration=document.getElementById("duration").value;
-  const message=document.getElementById("message");
-
-  if(!prompt){
-    message.textContent="Please describe your video first.";
-    return;
-  }
-
-  message.textContent=
-    "Your video request is ready! Style: "+style+
-    ". Format: "+ratio+". Duration: "+duration+
-    ". An AI video-generation service still needs to be connected.";
-}
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let saved='';
+const beats=[["A magical beginning","Introduce Ellie and the peaceful forest at sunrise."],["A surprising discovery","Ellie notices something unusual and follows a small clue."],["A new friend","Ellie meets the baby animal and comforts it."],["The problem appears","The new friend explains what is wrong. Ellie promises to help."],["The journey begins","They travel through the forest and meet helpful animals."],["A small setback","A gentle obstacle makes the journey harder."],["Teamwork","Friends share ideas and work together."],["A hopeful clue","They discover an important clue leading toward the solution."],["The biggest challenge","They face one final, exciting but child-friendly obstacle."],["The solution","Ellie and her friends solve the problem with courage."],["A heartwarming reunion","The friends share a joyful, emotional moment."],["A promise for tomorrow","End with a lesson and a small clue for the next episode."]];
+function create(){let n=+$('count').value,d=+$('duration').value,animal=$('animal').value,mood=$('mood').value,title=$('title').value,idea=$('idea').value;let out=`${title}\nDuration: ${d} minutes\n3D cartoon movie | American English male narrator | 16:9 YouTube\nStory: ${idea}\n\n`;let html='';
+for(let i=0;i<n;i++){let b=beats[i%beats.length],p=`High-quality 3D animated family movie, 16:9 widescreen. Keep Ellie and the ${animal.toLowerCase()} visually consistent. ${mood}. ${b[1]} Story context: ${idea} Cinematic composition, expressive character animation, detailed magical forest, warm lighting, gentle camera movement, child-friendly, no text or logos.`;out+=`SCENE ${i+1}: ${b[0]}\n${b[1]}\nVIDEO PROMPT: ${p}\n\n`;html+=`<article class="scene"><b>Scene ${i+1}: ${b[0]}</b><p>${b[1]}</p><small>Video prompt</small><p>${p}</p></article>`;}
+saved=out;$('summary').textContent=`${title} · ${d} minutes · ${n} scenes · about ${(d/n).toFixed(1)} minutes per scene`;$('scenes').innerHTML=html;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth'});}
+$('make').onclick=create;$('reset').onclick=()=>{ $('title').value='Ellie and the Lost Baby Fox';$('idea').value='Ellie discovers a frightened baby fox near a sparkling stream. She helps him find his family, meeting friendly forest animals along the way.';$('duration').value='15';$('count').value='12';$('animal').value='Baby fox';$('mood').selectedIndex=0;};
+$('download').onclick=()=>{if(!saved)create();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([saved],{type:'text/plain'}));a.href=u;a.download='ellies-episode-plan.txt';a.click();URL.revokeObjectURL(u);};
+$('copy').onclick=async()=>{if(!saved)create();try{await navigator.clipboard.writeText(saved);$('copy').textContent='Copied!';}catch(e){$('copy').textContent='Use Download plan instead';}};
+</script></body></html>
